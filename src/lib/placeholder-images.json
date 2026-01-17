@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "avatar1",
+      "description": "A cute cartoon avatar of a bear.",
+      "imageUrl": "https://images.unsplash.com/photo-1583090758875-4dc2d02c6c12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhbmltYWwlMjBjaGFyYWN0ZXJ8ZW58MHx8fHwxNzY4NjMyODkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "animal character"
+    },
+    {
+      "id": "avatar2",
+      "description": "A cute cartoon avatar of a cat.",
+      "imageUrl": "https://images.unsplash.com/photo-1698369233930-bf7ef470b3d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhbmltYWwlMjBjaGFyYWN0ZXJ8ZW58MHx8fHwxNzY4NjMyODkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "animal character"
+    },
+    {
+      "id": "avatar3",
+      "description": "A cute cartoon avatar of a dog.",
+      "imageUrl": "https://images.unsplash.com/photo-1698369233930-bf7ef470b3d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhbmltYWwlMjBjaGFyYWN0ZXJ8ZW58MHx8fHwxNzY4NjMyODkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "animal character"
+    },
+    {
+      "id": "avatar4",
+      "description": "A cute cartoon avatar of a fox.",
+      "imageUrl": "https://images.unsplash.com/photo-1619091743055-be44730dcea5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhbmltYWwlMjBjaGFyYWN0ZXJ8ZW58MHx8fHwxNzY4NjMyODkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "animal character"
+    },
+    {
+      "id": "avatar5",
+      "description": "A cute cartoon avatar of a rabbit.",
+      "imageUrl": "https://images.unsplash.com/photo-1758094651716-c353aafda66b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhbmltYWwlMjBjaGFyYWN0ZXJ8ZW58MHx8fHwxNzY4NjMyODkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "animal character"
+    },
+    {
+      "id": "avatar6",
+      "description": "A cute cartoon avatar of a robot.",
+      "imageUrl": "https://images.unsplash.com/photo-1768323102367-3b324501f01d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyb2JvdCUyMGNoYXJhY3RlcnxlbnwwfHx8fDE3Njg2MzI4OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "robot character"
+    }
+  ]
 }
