@@ -5,7 +5,7 @@ import { auth, db } from '@/lib/firebase';
 import { collection, addDoc, serverTimestamp, getDocs, query, where } from 'firebase/firestore';
 import { ChildSchema } from '../definitions';
 import { z } from 'zod';
-import { headers } from 'next/headers';
+import { headers, cookies } from 'next/headers';
 import { initializeApp, getApps, cert } from 'firebase-admin/app';
 import { getAuth as getAdminAuth } from 'firebase-admin/auth';
 
@@ -22,6 +22,17 @@ const adminApp = !getApps().some(app => app.name === 'admin') && serviceAccount
 const adminAuth = adminApp ? getAdminAuth(adminApp) : null;
 
 async function getUserIdFromServer(): Promise<string | null> {
+  const sessionCookie = cookies().get('firebase-session')?.value;
+  if (sessionCookie && adminAuth) {
+    try {
+      const decodedToken = await adminAuth.verifyIdToken(sessionCookie);
+      return decodedToken.uid;
+    } catch (error) {
+      console.error('Error verifying token from cookie:', error);
+      // Token is invalid, maybe expired. Fall through to other methods or return null.
+    }
+  }
+
   const authorization = headers().get('Authorization');
   if (authorization?.startsWith('Bearer ')) {
     const idToken = authorization.split('Bearer ')[1];
@@ -30,15 +41,10 @@ async function getUserIdFromServer(): Promise<string | null> {
         const decodedToken = await adminAuth.verifyIdToken(idToken);
         return decodedToken.uid;
       } catch (error) {
-        console.error('Error verifying token:', error);
+        console.error('Error verifying token from header:', error);
         return null;
       }
     }
-  }
-
-  // Fallback for when client-side auth is the only source (e.g. initial page loads)
-  if (auth.currentUser) {
-    return auth.currentUser.uid;
   }
   
   return null;
@@ -48,7 +54,7 @@ async function getUserIdFromServer(): Promise<string | null> {
 const CreateChildSchema = ChildSchema.pick({ name: true, avatarUrl: true });
 
 export async function createChild(values: z.infer<typeof CreateChildSchema>) {
-  const teacherId = auth.currentUser?.uid;
+  const teacherId = await getUserIdFromServer();
 
   if (!teacherId) {
     return { error: 'Authentication required. Please sign in again.' };
@@ -69,12 +75,13 @@ export async function createChild(values: z.infer<typeof CreateChildSchema>) {
     if (error instanceof z.ZodError) {
       return { error: error.errors.map((e) => e.message).join(', ') };
     }
-    return { error: 'An unexpected error occurred.' };
+    console.error('Error creating child:', error);
+    return { error: 'An unexpected error occurred while creating the child profile.' };
   }
 }
 
 export async function getChildrenForTeacher() {
-  const teacherId = auth.currentUser?.uid;
+  const teacherId = await getUserIdFromServer();
   
   if (!teacherId) {
     // This can happen on server render before client auth is initialized.
