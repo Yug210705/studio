@@ -4,9 +4,12 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut as firebaseSignOut,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInAnonymously,
 } from 'firebase/auth';
 import { auth, db } from '@/lib/firebase';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { cookies } from 'next/headers';
 import { z } from 'zod';
 
@@ -65,6 +68,52 @@ export async function signInWithEmail(values: z.infer<typeof SignInSchema>) {
     return { error: error.message };
   }
 }
+
+export async function signInWithGoogle() {
+  try {
+    const provider = new GoogleAuthProvider();
+    const userCredential = await signInWithPopup(auth, provider);
+    const user = userCredential.user;
+
+    const userDocRef = doc(db, 'teachers', user.uid);
+    const userDoc = await getDoc(userDocRef);
+    if (!userDoc.exists()) {
+      await setDoc(doc(db, 'teachers', user.uid), {
+        name: user.displayName,
+        email: user.email,
+      });
+    }
+
+    const idToken = await user.getIdToken();
+    await setSessionCookie(idToken);
+    
+    return { user };
+  } catch (error: any) {
+    if (error.code === 'auth/popup-closed-by-user') {
+      return { error: 'The sign-in process was cancelled.' };
+    }
+    return { error: error.message };
+  }
+}
+
+export async function signInAsGuest() {
+  try {
+    const userCredential = await signInAnonymously(auth);
+    const user = userCredential.user;
+
+    await setDoc(doc(db, 'teachers', user.uid), {
+      name: 'Guest User',
+    }, { merge: true });
+
+    const idToken = await user.getIdToken();
+    await setSessionCookie(idToken);
+    
+    return { user };
+  } catch (error: any) {
+    return { error: error.message };
+  }
+}
+
 
 export async function signOut() {
   try {

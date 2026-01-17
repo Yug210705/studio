@@ -35,7 +35,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         if (userDoc.exists()) {
           setUser({ uid: fbUser.uid, ...userDoc.data() } as User);
         } else {
-           setUser({ uid: fbUser.uid, email: fbUser.email! });
+           setUser({ uid: fbUser.uid, email: fbUser.email || undefined });
         }
       } else {
         setUser(null);

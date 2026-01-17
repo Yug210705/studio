@@ -67,7 +67,7 @@ export default function SignupPage() {
       <Card>
         <CardHeader className="text-center">
           <CardTitle className="font-headline text-2xl">Create an Account</CardTitle>
-          <CardDescription>Join NeuroTrace to unlock learning insights.</CardDescription>
+          <CardDescription>Join Akshar.AI to unlock learning insights.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>

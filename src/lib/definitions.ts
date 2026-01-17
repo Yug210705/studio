@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const UserSchema = z.object({
   uid: z.string(),
-  email: z.string().email(),
+  email: z.string().email().optional(),
   name: z.string().optional(),
 });
 export type User = z.infer<typeof UserSchema>;

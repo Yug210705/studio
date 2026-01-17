@@ -17,7 +17,7 @@ export default function Logo({ className, textClassName }: LogoProps) {
           textClassName
         )}
       >
-        NeuroTrace
+        Akshar.AI
       </span>
     </Link>
   );

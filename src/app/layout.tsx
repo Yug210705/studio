@@ -5,8 +5,8 @@ import './globals.css';
 import { AuthProvider } from '@/context/auth-context';
 
 export const metadata: Metadata = {
-  title: 'NeuroTrace',
-  description: 'An AI-powered learning system to generate Cognitive Learning Fingerprints.',
+  title: 'Akshar.AI',
+  description: 'An AI-powered learning system to generate Cognitive Learning Fingerprints for Akshar.AI.',
 };
 
 export default function RootLayout({

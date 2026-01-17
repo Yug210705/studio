@@ -23,10 +23,10 @@ export default function Home() {
               </div>
               <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter">
                 Unlock Learning Potential with{' '}
-                <span className="text-primary">NeuroTrace</span>
+                <span className="text-primary">Akshar.AI</span>
               </h1>
               <p className="mt-4 text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0">
-                An early-warning system for learning challenges. NeuroTrace analyzes gameplay to create a unique Cognitive Learning Fingerprint for every child.
+                An early-warning system for learning challenges. Akshar.AI analyzes gameplay to create a unique Cognitive Learning Fingerprint for every child.
               </p>
               <div className="mt-8 flex gap-4 justify-center lg:justify-start">
                 <Button asChild size="lg" className="font-bold">
@@ -50,7 +50,7 @@ export default function Home() {
       </main>
       
       <footer className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-muted-foreground text-sm">
-        &copy; {new Date().getFullYear()} NeuroTrace. All rights reserved.
+        &copy; {new Date().getFullYear()} Akshar.AI. All rights reserved.
       </footer>
     </div>
   );
